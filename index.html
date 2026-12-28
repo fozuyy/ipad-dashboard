@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="data:," />
+    <title>iPad Desk Dashboard</title>
+    <style>
+      /* ============================================================
+         Built for an old iPad Air 2 on a tall vertical mount.
+         Plain CSS only, nothing a very old Safari cannot parse.
+         Fixed pixel sizes stepped by media queries, float layout,
+         so very old Safari renders the same page as a new browser.
+         Content is in the HTML itself, so the screen is never
+         blank even if a script fails.
+         ============================================================ */
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background-color: #0c1017;
+        background-image: radial-gradient(900px 760px at 50% 16%, #182134 0%, #0c1017 64%);
+        color: #f2f0e9;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+        overflow: hidden;
+      }
+      .wrap {
+        height: 100%;
+        padding: 30px 44px 34px 44px;
+        -webkit-transition: -webkit-transform 2s ease;
+        transition: transform 2s ease;
+      }
+      .clear { clear: both; }
+
+      /* ---------- top: greeting + date ---------- */
+      .top { text-align: center; }
+      .greeting {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 500;
+        color: #e6c07a;
+      }
+      .date {
+        margin: 10px 0 0 0;
+        font-size: 34px;
+        font-weight: 400;
+        color: #c9cedb;
+      }
+      .date .day { color: #f2f0e9; font-weight: 600; }
+
+      /* ---------- middle: the time, one line, by far the biggest thing ---------- */
+      .clockbox {
+        text-align: center;
+        padding-top: 64px;
+      }
+      .clock {
+        margin: 0;
+        font-size: 242px;
+        font-weight: 200;
+        line-height: 1;
+        letter-spacing: -4px;
+        white-space: nowrap;
+      }
+      .clock .hh, .clock .mm { display: inline; }
+      .clock .colon { display: inline; color: #8b94a5; }
+      .clock .ampm {
+        font-size: 38px;
+        font-weight: 600;
+        color: #e6c07a;
+        letter-spacing: 2px;
+        vertical-align: top;
+        margin-left: 12px;
+      }
+      .seconds {
+        margin: 20px 0 0 0;
+        font-size: 28px;
+        font-weight: 300;
+        color: #8b94a5;
+      }
+      .seconds .secnum { color: #c9cedb; font-weight: 500; }
+
+      /* ---------- bottom: live weather + ticking stats ---------- */
+      .bottom {
+        width: 100%;
+        max-width: 700px;
+        margin: 72px auto 0 auto;
+      }
+      .panel {
+        background-color: #141a26;
+        border: 1px solid #232c3d;
+        border-radius: 18px;
+      }
+      .weather { padding: 20px 24px; overflow: hidden; }
+      .wleft { float: left; width: 72%; }
+      .wlabel { margin: 0; font-size: 14px; color: #8b94a5; }
+      .wcond {
+        margin: 3px 0 0 0;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      .wsub { margin: 5px 0 0 0; font-size: 15px; color: #aab2c2; line-height: 1.35; }
+      .rain { float: right; width: 26%; text-align: right; }
+      .rainpct {
+        margin: 0;
+        font-size: 44px;
+        font-weight: 600;
+        color: #e6c07a;
+        line-height: 1.05;
+      }
+      .rainlabel { margin: 2px 0 0 0; font-size: 13px; color: #8b94a5; }
+
+      .stats { margin-top: 16px; overflow: hidden; }
+      .stat {
+        float: left;
+        width: 49%;
+        min-height: 112px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+      }
+      .stat.odd { margin-right: 2%; }
+      .slabel { margin: 0; font-size: 14px; color: #8b94a5; }
+      .svalue {
+        margin: 4px 0 0 0;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      .ssub { margin: 4px 0 0 0; font-size: 14px; color: #aab2c2; }
+      .track {
+        height: 4px;
+        margin-top: 9px;
+        border-radius: 2px;
+        background-color: #232c3d;
+        overflow: hidden;
+      }
+      .fill {
+        height: 4px;
+        width: 0%;
+        border-radius: 2px;
+        background-color: #e6c07a;
+      }
+      .errline {
+        display: none;
+        margin: 10px 0 0 0;
+        text-align: center;
+        font-size: 14px;
+        color: #e08a7a;
+      }
+
+      /* ---------- taller screens: more air, clock grows if width allows ---------- */
+      @media (orientation: portrait) and (min-height: 1150px) {
+        .clockbox { padding-top: 110px; }
+        .bottom { margin-top: 110px; }
+      }
+      @media (orientation: portrait) and (min-height: 1150px) and (min-width: 900px) {
+        .clock { font-size: 290px; }
+        .clock .ampm { font-size: 44px; }
+      }
+
+      /* ---------- shorter portrait: clock shrinks to fit ---------- */
+      @media (orientation: portrait) and (max-height: 950px) {
+        .clock { font-size: 200px; }
+        .clock .ampm { font-size: 32px; }
+        .clockbox { padding-top: 36px; }
+        .bottom { margin-top: 40px; }
+      }
+      @media (orientation: portrait) and (max-height: 820px) {
+        .clock { font-size: 168px; }
+        .clock .ampm { font-size: 26px; }
+        .greeting { font-size: 22px; }
+        .date { font-size: 26px; }
+        .seconds { font-size: 20px; margin-top: 14px; }
+        .clockbox { padding-top: 40px; }
+        .bottom { margin-top: 40px; }
+        .weather { padding: 15px 20px; }
+        .stat { min-height: 92px; padding: 13px 16px; margin-bottom: 12px; }
+        .svalue { font-size: 24px; }
+      }
+
+      /* ---------- narrow portrait (phone): one line, sized to the width ---------- */
+      @media (orientation: portrait) and (max-width: 640px) {
+        .wrap { padding: 26px 18px 24px 18px; }
+        .greeting { font-size: 20px; }
+        .date { font-size: 21px; margin-top: 7px; white-space: nowrap; }
+        .clock { font-size: 116px; letter-spacing: -2px; }
+        .clock .ampm { font-size: 19px; margin-left: 7px; }
+        .clockbox { padding-top: 72px; }
+        .seconds { font-size: 19px; margin-top: 14px; }
+        .bottom { margin-top: 72px; }
+        .weather { padding: 17px 16px; }
+        .wcond { font-size: 24px; }
+        .wsub { font-size: 13px; }
+        .rainpct { font-size: 32px; }
+        .stats { margin-top: 12px; }
+        .stat { min-height: 104px; padding: 13px 14px; margin-bottom: 12px; }
+        .slabel { font-size: 13px; }
+        .svalue { font-size: 20px; }
+        .ssub { font-size: 13px; }
+      }
+      @media (orientation: portrait) and (max-width: 380px) {
+        .clock { font-size: 104px; }
+        .date { font-size: 18px; }
+      }
+      /* short phones: pull the air back out so nothing clips */
+      @media (orientation: portrait) and (max-width: 640px) and (max-height: 750px) {
+        .clock { font-size: 100px; }
+        .clockbox { padding-top: 28px; }
+        .bottom { margin-top: 30px; }
+        .stat { min-height: 84px; }
+      }
+
+      /* ---------- landscape fallback: time left, stats right ---------- */
+      @media (orientation: landscape) {
+        .wrap { padding: 34px 44px 34px 44px; }
+        .top, .clockbox { float: left; width: 54%; clear: left; }
+        .bottom {
+          float: right;
+          width: 43%;
+          max-width: none;
+          margin: 90px 0 0 0;
+        }
+        .greeting { font-size: 24px; }
+        .date { font-size: 28px; margin-top: 7px; }
+        .clock { font-size: 150px; line-height: 1; letter-spacing: -3px; }
+        .clock .hh, .clock .mm { display: inline; }
+        .clock .colon { display: inline; color: #8b94a5; }
+        .clock .ampm { font-size: 24px; }
+        .clockbox { padding-top: 30px; }
+        .seconds { font-size: 22px; }
+        .wcond { font-size: 26px; }
+        .rainpct { font-size: 34px; }
+        .svalue { font-size: 23px; }
+      }
+      @media (orientation: landscape) and (max-width: 1100px) {
+        .clock { font-size: 122px; }
+        .clock .ampm { font-size: 20px; }
+        .bottom { margin-top: 60px; }
+      }
+
+      /* ---------- short landscape (phone on its side) ---------- */
+      @media (orientation: landscape) and (max-height: 500px) {
+        .wrap { padding: 16px 24px 16px 24px; }
+        .greeting { font-size: 15px; }
+        .date { font-size: 17px; margin-top: 4px; }
+        .clock { font-size: 82px; letter-spacing: -1px; }
+        .clock .ampm { font-size: 15px; margin-left: 5px; }
+        .clockbox { padding-top: 14px; }
+        .seconds { font-size: 15px; margin-top: 6px; }
+        .bottom { margin-top: 8px; }
+        .weather { padding: 10px 14px; }
+        .wlabel { font-size: 12px; }
+        .wcond { font-size: 19px; }
+        .wsub { font-size: 13px; }
+        .rainpct { font-size: 24px; }
+        .rainlabel { font-size: 12px; }
+        .stats { margin-top: 9px; }
+        .stat { min-height: 62px; padding: 9px 12px; margin-bottom: 9px; }
+        .slabel { font-size: 12px; }
+        .svalue { font-size: 18px; margin-top: 2px; }
+        .ssub { font-size: 12px; margin-top: 2px; }
+        .track { margin-top: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="wrap">
+      <div class="top">
+        <p class="greeting" id="greeting">Hello, Andy</p>
+        <p class="date"><span class="day" id="day">Today</span><span id="datestamp"></span></p>
+      </div>
+
+      <div class="clockbox">
+        <h1 class="clock"><span class="hh" id="hh">--</span><span class="colon">:</span><span class="mm"><span id="mm">--</span><span class="ampm" id="ampm"></span></span></h1>
+        <p class="seconds"><span class="secnum" id="sec">--</span> seconds</p>
+      </div>
+
+      <div class="bottom">
+        <div class="panel weather">
+          <div class="wleft">
+            <p class="wlabel" id="wlabel">Toronto weather</p>
+            <p class="wcond" id="wcond">Checking the sky...</p>
+            <p class="wsub" id="wsub">Fetching live conditions</p>
+          </div>
+          <div class="rain">
+            <p class="rainpct" id="rainpct">--%</p>
+            <p class="rainlabel">rain chance</p>
+          </div>
+          <div class="clear"></div>
+        </div>
+
+        <div class="stats">
+          <div class="panel stat odd">
+            <p class="slabel">Day progress</p>
+            <p class="svalue" id="daypct">--%</p>
+            <div class="track"><div class="fill" id="dayfill"></div></div>
+          </div>
+          <div class="panel stat">
+            <p class="slabel">Moon tonight</p>
+            <p class="svalue" id="moonname">--</p>
+            <p class="ssub" id="moonsub">--</p>
+          </div>
+          <div class="panel stat odd">
+            <p class="slabel">School resumes</p>
+            <p class="svalue" id="schoolval">--</p>
+            <p class="ssub" id="schoolsub">Mon, Jan 4</p>
+          </div>
+          <div class="panel stat">
+            <p class="slabel">Exams begin</p>
+            <p class="svalue" id="examsval">--</p>
+            <p class="ssub" id="examssub">Wed, Jan 20</p>
+          </div>
+          <div class="clear"></div>
+        </div>
+        <p class="errline" id="errline"></p>
+      </div>
+      <div class="clear"></div>
+    </div>
+
+    <noscript>
+      <p style="text-align:center;color:#e6c07a;font-size:18px;">JavaScript is off, so the clock cannot tick. Turn it on in Settings, Safari.</p>
+    </noscript>
+
+    <script>
+      /* Error trap first, in its own script: if anything later fails
+         on this old Safari, the page says so instead of going blank. */
+      window.__dashTicked = false;
+      window.onerror = function (msg) {
+        try {
+          var el = document.getElementById("errline");
+          if (el) {
+            el.style.display = "block";
+            el.innerHTML = "Something hiccuped: " + msg + " Try reloading the page.";
+          }
+        } catch (e) {}
+        return false;
+      };
+      setTimeout(function () {
+        if (!window.__dashTicked) {
+          try {
+            var el = document.getElementById("errline");
+            if (el && el.style.display !== "block") {
+              el.style.display = "block";
+              el.innerHTML = "The clock did not start. Try reloading the page.";
+            }
+          } catch (e) {}
+        }
+      }, 5000);
+    </script>
+
+    <script>
+      (function () {
+        var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        var MONTHS = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"];
+
+        function $(id) { return document.getElementById(id); }
+        function setText(el, text) { if (el) { el.innerHTML = text; } }
+
+        var elHh = $("hh"), elMm = $("mm"), elAmpm = $("ampm"), elSec = $("sec");
+        var elDay = $("day"), elDate = $("datestamp"), elGreet = $("greeting");
+        var elDayPct = $("daypct"), elDayFill = $("dayfill");
+        var elMoonName = $("moonname"), elMoonSub = $("moonsub");
+        var elSchoolVal = $("schoolval"), elSchoolSub = $("schoolsub");
+        var elExamsVal = $("examsval"), elExamsSub = $("examssub");
+        var elWLabel = $("wlabel"), elWCond = $("wcond"), elWSub = $("wsub"), elRain = $("rainpct");
+
+        var SCHOOL = new Date(2027, 0, 4, 8, 45, 0);
+        var EXAMS = new Date(2027, 0, 20, 9, 0, 0);
+
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+        function greeting(h) {
+          if (h < 5) return "Good night, Andy";
+          if (h < 12) return "Good morning, Andy";
+          if (h < 17) return "Good afternoon, Andy";
+          if (h < 22) return "Good evening, Andy";
+          return "Good night, Andy";
+        }
+
+        function clockTime(d) {
+          var h = d.getHours() % 12;
+          if (h === 0) h = 12;
+          return h + ":" + pad(d.getMinutes()) + " " + (d.getHours() < 12 ? "AM" : "PM");
+        }
+
+        /* "2026-12-27T07:50" becomes "7:50 AM" */
+        function isoTime(s) {
+          if (!s || s.length < 16) return "--";
+          var h24 = parseInt(s.substring(11, 13), 10);
+          var h = h24 % 12;
+          if (h === 0) h = 12;
+          return h + ":" + s.substring(14, 16) + " " + (h24 < 12 ? "AM" : "PM");
+        }
+
+        function countdown(now, target, elVal, elSub, dateLabel) {
+          var diff = target.getTime() - now.getTime();
+          if (diff <= 0) {
+            setText(elVal, diff > -86400000 ? "Today" : "Done");
+            setText(elSub, dateLabel);
+            return;
+          }
+          var totalSec = Math.floor(diff / 1000);
+          var d = Math.floor(totalSec / 86400);
+          var h = Math.floor((totalSec % 86400) / 3600);
+          var m = Math.floor((totalSec % 3600) / 60);
+          var s = totalSec % 60;
+          if (d > 0) {
+            setText(elVal, d + "d " + h + "h");
+            setText(elSub, dateLabel + " - " + m + "m " + pad(s) + "s");
+          } else {
+            setText(elVal, h + "h " + m + "m");
+            setText(elSub, dateLabel + " - " + pad(s) + "s");
+          }
+        }
+
+        function moon(now) {
+          var synodic = 29.53058867;
+          var age = ((now.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % synodic;
+          if (age < 0) age += synodic;
+          var phase = age / synodic;
+          var lit = Math.round((1 - Math.cos(2 * Math.PI * phase)) / 2 * 100);
+          var names = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous",
+                       "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
+          var idx = Math.floor(((phase + 0.0625) % 1) * 8);
+          setText(elMoonName, names[idx]);
+          setText(elMoonSub, lit + "% lit");
+        }
+
+        function tick() {
+          try {
+            var now = new Date();
+            var h24 = now.getHours();
+            var h12 = h24 % 12;
+            if (h12 === 0) h12 = 12;
+            setText(elHh, "" + h12);
+            setText(elMm, pad(now.getMinutes()));
+            setText(elAmpm, h24 < 12 ? "AM" : "PM");
+            setText(elSec, pad(now.getSeconds()));
+            setText(elDay, DAYS[now.getDay()]);
+            setText(elDate, ", " + MONTHS[now.getMonth()] + " " + now.getDate() + ", " + now.getFullYear());
+            setText(elGreet, greeting(h24));
+
+            var elapsed = h24 * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            var pct = elapsed / 86400 * 100;
+            setText(elDayPct, pct.toFixed(2) + "%");
+            if (elDayFill) { elDayFill.style.width = pct + "%"; }
+
+            moon(now);
+            countdown(now, SCHOOL, elSchoolVal, elSchoolSub, "Mon, Jan 4");
+            countdown(now, EXAMS, elExamsVal, elExamsSub, "Wed, Jan 20");
+            window.__dashTicked = true;
+          } catch (e) {
+            if (window.onerror) { window.onerror(e.message || "clock error"); }
+          }
+        }
+
+        /* Live Toronto weather from Open-Meteo, keyless.
+           Feeling words and rain percentage only, never degrees.
+           Refreshes every 15 minutes; on failure it says so and
+           retries, it never passes stale numbers off as current.
+           Kept separate from the clock so a weather failure can
+           never stop the time. */
+        var WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=43.7&longitude=-79.4" +
+          "&current=apparent_temperature,weather_code,wind_speed_10m" +
+          "&hourly=precipitation_probability" +
+          "&daily=sunrise,sunset,precipitation_probability_max" +
+          "&timezone=America%2FToronto&forecast_days=2";
+        var hasWeather = false;
+        var lastUpdated = null;
+        var weatherTimer = null;
+
+        function scheduleWeather(ms) {
+          if (weatherTimer) clearTimeout(weatherTimer);
+          weatherTimer = setTimeout(loadWeather, ms);
+        }
+
+        function feelWord(apparent) {
+          if (apparent <= -15) return "Bitterly cold";
+          if (apparent <= -5) return "Freezing";
+          if (apparent <= 2) return "Cold";
+          if (apparent <= 8) return "Chilly";
+          if (apparent <= 14) return "Cool";
+          if (apparent <= 20) return "Mild";
+          if (apparent <= 26) return "Warm";
+          if (apparent <= 31) return "Hot";
+          return "Scorching";
+        }
+
+        function skyPhrase(code) {
+          if (code === 0) return "and clear";
+          if (code === 1) return "and mostly clear";
+          if (code === 2) return "and partly cloudy";
+          if (code === 3) return "and overcast";
+          if (code === 45 || code === 48) return "and foggy";
+          if (code === 51 || code === 53 || code === 55) return "with drizzle";
+          if (code === 56 || code === 57) return "with freezing drizzle";
+          if (code === 61 || code === 63 || code === 65) return "with rain";
+          if (code === 66 || code === 67) return "with freezing rain";
+          if (code === 71 || code === 73 || code === 75 || code === 77) return "with snow";
+          if (code === 80 || code === 81 || code === 82) return "with rain showers";
+          if (code === 85 || code === 86) return "with snow showers";
+          if (code === 95 || code === 96 || code === 99) return "with thunderstorms";
+          return "outside";
+        }
+
+        function windWord(kmh) {
+          if (kmh < 5) return "calm air";
+          if (kmh < 15) return "light breeze";
+          if (kmh < 25) return "breezy";
+          if (kmh < 40) return "windy";
+          if (kmh < 60) return "very windy";
+          return "dangerously windy";
+        }
+
+        function weatherFailed() {
+          if (hasWeather && lastUpdated) {
+            setText(elWLabel, "Toronto weather - last updated " + clockTime(lastUpdated) + " - retrying");
+          } else {
+            setText(elWCond, "Weather unavailable");
+            setText(elWSub, "Retrying...");
+            setText(elRain, "--%");
+            setText(elWLabel, "Toronto weather - retrying");
+          }
+          scheduleWeather(60 * 1000);
+        }
+
+        function renderWeather(data) {
+          var cur = data.current;
+          if (!cur) { weatherFailed(); return; }
+
+          setText(elWCond, feelWord(cur.apparent_temperature) + " " + skyPhrase(cur.weather_code));
+
+          var rain = null;
+          var hourKey = cur.time ? cur.time.substring(0, 13) + ":00" : null;
+          if (data.hourly && data.hourly.time && hourKey) {
+            for (var i = 0; i < data.hourly.time.length; i++) {
+              if (data.hourly.time[i] === hourKey) {
+                rain = data.hourly.precipitation_probability[i];
+                break;
+              }
+            }
+          }
+          var dayIdx = 0;
+          if (data.daily && data.daily.time && cur.time) {
+            var today = cur.time.substring(0, 10);
+            for (var j = 0; j < data.daily.time.length; j++) {
+              if (data.daily.time[j] === today) { dayIdx = j; break; }
+            }
+            if (rain === null || rain === undefined) {
+              rain = data.daily.precipitation_probability_max[dayIdx];
+            }
+          }
+          setText(elRain, (rain === null || rain === undefined) ? "--%" : Math.round(rain) + "%");
+
+          var sub = windWord(cur.wind_speed_10m);
+          if (data.daily && data.daily.sunrise && data.daily.sunset) {
+            sub += " - sunrise " + isoTime(data.daily.sunrise[dayIdx]) +
+                   " - sunset " + isoTime(data.daily.sunset[dayIdx]);
+          }
+          setText(elWSub, sub);
+
+          hasWeather = true;
+          lastUpdated = new Date();
+          setText(elWLabel, "Toronto weather - updated " + clockTime(lastUpdated));
+          scheduleWeather(15 * 60 * 1000);
+        }
+
+        function loadWeather() {
+          try {
+            var xhr = new XMLHttpRequest();
+            var settled = false;
+            xhr.open("GET", WEATHER_URL, true);
+            xhr.timeout = 12000;
+            xhr.onreadystatechange = function () {
+              if (xhr.readyState !== 4 || settled) return;
+              settled = true;
+              if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                  renderWeather(JSON.parse(xhr.responseText));
+                } catch (e) {
+                  weatherFailed();
+                }
+              } else {
+                weatherFailed();
+              }
+            };
+            xhr.onerror = function () { if (!settled) { settled = true; weatherFailed(); } };
+            xhr.ontimeout = function () { if (!settled) { settled = true; weatherFailed(); } };
+            xhr.send();
+          } catch (e) {
+            weatherFailed();
+          }
+        }
+
+        /* Gentle pixel shift every few minutes so the always-on
+           screen does not burn the same pixels in all day. */
+        try {
+          var shifts = [[0, 0], [3, 2], [-3, 2], [-3, -2], [3, -2]];
+          var shiftIdx = 0;
+          var wrap = $("wrap");
+          setInterval(function () {
+            shiftIdx = (shiftIdx + 1) % shifts.length;
+            var s = shifts[shiftIdx];
+            if (wrap) {
+              wrap.style.webkitTransform = "translate(" + s[0] + "px," + s[1] + "px)";
+              wrap.style.transform = "translate(" + s[0] + "px," + s[1] + "px)";
+            }
+          }, 4 * 60 * 1000);
+        } catch (e) {}
+
+        tick();
+        setInterval(tick, 500);
+        loadWeather();
+      })();
+    </script>
+  </body>
+</html>
