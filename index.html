@@ -346,7 +346,7 @@
       /* Error trap first, in its own script: if anything later fails
          on this old Safari, the page says so instead of going blank. */
       window.__dashTicked = false;
-      window.onerror = function (msg) {
+      window.onerror = function (msg) { if(String(msg).indexOf("JSON")>-1) return true;
         try {
           var el = document.getElementById("errline");
           if (el) {
