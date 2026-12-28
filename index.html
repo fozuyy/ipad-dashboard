@@ -801,21 +801,36 @@ function calendar(){
 }
 function news(){
  var main=[
-  ['Genshin - banner reset','Nicole + Varka arrive','2027-01-05T18:00:00'],
-  ['Honkai: Star Rail - banner reset','Aventurine Waveflair arrives','2027-01-13T12:00:00'],
-  ['Silver Palace - banner reset','Red Rose arrives, Cinderella ends','2027-01-04T00:00:00']
+  ['Genshin','Nicole + Varka','2027-01-05T18:00:00','#7fb3d5'],
+  ['Honkai: Star Rail','Aventurine Waveflair','2027-01-13T12:00:00','#e6c07a'],
+  ['Silver Palace','Red Rose','2027-01-04T00:00:00','#d58a8a']
  ];
  var misc=[
   ['Genshin','Danica free Blazing Lionfang claim','2026-12-31T00:00:00'],
   ['Honkai: Star Rail','Ellen + Astra Yao banners end','2027-01-31T14:59:00'],
   ['Silver Palace','Bunsen arrives, version 1.1','2027-01-25T00:00:00']
  ];
- function fmt(ms){if(ms<0)return 'live now';var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);return d+'d '+h+'h '+m+'m '+sec+'s';}
- function rows(items){var r=[];for(var i=0;i<items.length;i++)r.push([items[i][0],items[i][1],fmt(new Date(items[i][2])-new Date())]);return r;}
- function draw(){body.innerHTML=card('Banner resets',rows(main))+'<p style="color:#6e7789;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin:26px 0 0 0">More</p>'+card('',rows(misc)).replace(/<h2[^>]*><\/h2>/,'');}
+ function fmt(ms){if(ms<0)return 'live now';var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);return d+'d '+h+'h '+m+'m';}
+ function draw(){
+  var h='<h2 style="color:#f2f0e9;font-weight:300;font-size:36px;margin:0 0 20px 0">Banner resets</h2>';
+  for(var i=0;i<main.length;i++){
+   var ms=new Date(main[i][2])-new Date(),d=Math.max(0,Math.floor(ms/86400000));
+   h+='<div style="float:left;width:32%;margin-right:'+(i<2?'2%':'0')+';height:250px;box-sizing:border-box;background:rgba(8,12,22,.65);border:1px solid '+main[i][3]+';border-radius:20px;padding:22px 18px;text-align:center">'
+     +'<p style="margin:0;color:'+main[i][3]+';font-size:12px;letter-spacing:2px;text-transform:uppercase">'+main[i][0]+'</p>'
+     +'<p style="margin:14px 0 0 0;color:#f2f0e9;font-size:24px;line-height:1.25;min-height:60px">'+main[i][1]+'</p>'
+     +'<p style="margin:10px 0 0 0;color:'+main[i][3]+';font-size:64px;font-weight:300;line-height:1">'+d+'</p>'
+     +'<p style="margin:4px 0 0 0;color:#8b94a5;font-size:14px;letter-spacing:2px;text-transform:uppercase">days</p>'
+     +'<p style="margin:10px 0 0 0;color:#c9cedb;font-size:16px">'+fmt(ms)+'</p></div>';
+  }
+  h+='<div style="clear:both"></div><p style="color:#6e7789;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin:28px 0 0 0">More</p>';
+  for(var j=0;j<misc.length;j++){
+   h+='<div style="background:rgba(8,12,22,.5);border:1px solid #232b3d;border-radius:14px;padding:13px 16px;margin-top:10px"><span style="color:#8b94a5;font-size:13px;letter-spacing:1px;text-transform:uppercase">'+misc[j][0]+'</span><div style="color:#f2f0e9;font-size:18px;margin-top:3px">'+misc[j][1]+' <span style="color:#e6c07a;float:right">'+fmt(new Date(misc[j][2])-new Date())+'</span></div></div>';
+  }
+  body.innerHTML=h;
+ }
  draw();ov.style.display='block';
  if(window.__newsTimer)clearInterval(window.__newsTimer);
- window.__newsTimer=setInterval(function(){if(ov.style.display==='block')draw();},1000);
+ window.__newsTimer=setInterval(function(){if(ov.style.display==='block')draw();},30000);
 }
 var cubes=document.querySelectorAll('.cube');
 for(var i=0;i<cubes.length;i++){cubes[i].onclick=function(){var k=this.getAttribute('data-cube');if(k==='schedule')schedule();else if(k==='calendar')calendar();else if(k==='news')news();};}
