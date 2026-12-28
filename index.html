@@ -330,7 +330,7 @@
 
       
       <div class="calendar" style="clear:both">
-        <div id="epic-free" style="margin:0 0 12px 0"></div><p class="calhead">Coming up <span class="calnext" id="calnext"></span></p>
+        <p id="refresh-note" style="color:#525c6e;font-size:11px;text-align:right;margin:0 0 6px 0"></p><div id="epic-free" style="margin:0 0 12px 0"></div><p class="calhead">Coming up <span class="calnext" id="calnext"></span></p>
         <div id="callist"></div>
       </div>
 
@@ -859,7 +859,11 @@ for(var i=0;i<cubes.length;i++){cubes[i].onclick=function(){var k=this.getAttrib
 </script>
 <script>
 /* epic-free front page */
-(function(){try{var x=new XMLHttpRequest();x.open('GET','https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=CA&allowCountries=CA',true);x.onreadystatechange=function(){if(x.readyState===4&&x.status===200){var j=JSON.parse(x.responseText);var els=j.data.Catalog.searchStore.elements;var now=new Date();for(var i=0;i<els.length;i++){var e=els[i];var promos=e.promotions&&e.promotions.promotionalOffers;if(promos&&promos.length&&promos[0].promotionalOffers.length){var o=promos[0].promotionalOffers[0];if(new Date(o.startDate)<=now&&new Date(o.endDate)>now){var img='';for(var k=0;k<e.keyImages.length;k++){if(e.keyImages[k].type==='OfferImageWide'||e.keyImages[k].type==='DieselStoreFrontWide'){img=e.keyImages[k].url;break;}}if(!img&&e.keyImages.length)img=e.keyImages[0].url;var end=new Date(o.endDate);var el=document.getElementById('epic-free');el.innerHTML='<div style="background:rgba(8,12,22,.6);border:1px solid #232b3d;border-radius:14px;overflow:hidden;height:76px"><img src="'+img+'" style="width:150px;height:76px;object-fit:cover;float:left;display:block"><div style="padding:10px 14px 0 166px"><p style="margin:0;color:#e6c07a;font-size:11px;letter-spacing:2px;text-transform:uppercase">Free on Epic now</p><p style="margin:3px 0 0 0;color:#f2f0e9;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+e.title+'</p><p style="margin:2px 0 0 0;color:#8b94a5;font-size:14px">Claim before '+end.toLocaleString()+'</p></div></div>';break;}}}}};x.send(null);}catch(e){}})();
+(function(){try{var x=new XMLHttpRequest();x.open('GET','https://api.allorigins.win/raw?url='+encodeURIComponent('https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=CA&allowCountries=CA'),true);x.onreadystatechange=function(){if(x.readyState===4&&x.status===200){var j=JSON.parse(x.responseText);var els=j.data.Catalog.searchStore.elements;var now=new Date();for(var i=0;i<els.length;i++){var e=els[i];var promos=e.promotions&&e.promotions.promotionalOffers;if(promos&&promos.length&&promos[0].promotionalOffers.length){var o=promos[0].promotionalOffers[0];if(new Date(o.startDate)<=now&&new Date(o.endDate)>now){var img='';for(var k=0;k<e.keyImages.length;k++){if(e.keyImages[k].type==='OfferImageWide'||e.keyImages[k].type==='DieselStoreFrontWide'){img=e.keyImages[k].url;break;}}if(!img&&e.keyImages.length)img=e.keyImages[0].url;var end=new Date(o.endDate);var el=document.getElementById('epic-free');el.innerHTML='<div style="background:rgba(8,12,22,.6);border:1px solid #232b3d;border-radius:14px;overflow:hidden;height:76px"><img src="'+img+'" style="width:150px;height:76px;object-fit:cover;float:left;display:block"><div style="padding:10px 14px 0 166px"><p style="margin:0;color:#e6c07a;font-size:11px;letter-spacing:2px;text-transform:uppercase">Free on Epic now</p><p style="margin:3px 0 0 0;color:#f2f0e9;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+e.title+'</p><p style="margin:2px 0 0 0;color:#8b94a5;font-size:14px">Claim before '+end.toLocaleString()+'</p></div></div>';break;}}}}};x.send(null);}catch(e){}})();
+</script>
+<script>
+/* refresh-note */
+(function(){var start=Date.now();function tick(){var left=900-Math.floor((Date.now()-start)/1000);if(left<0)left=0;var m=Math.floor(left/60),sec=left%60;var el=document.getElementById('refresh-note');if(el)el.textContent='auto-refresh in '+m+':'+(sec<10?'0':'')+sec;}tick();setInterval(tick,1000);})();
 </script>
 </body>
 </html>
