@@ -787,7 +787,7 @@ function calendar(){
   for(var b=0;b<first;b++)h+='<div style="float:left;width:14.28%;height:74px"></div>';
   var list='';
   for(var dnum=1;dnum<=days;dnum++){
-   var ev=EV[y+'-'+(m+1)+'-'+dnum];
+   var ev=EV[y+'-'+(m+1)+'-'+dnum]||(window.__holidays&&window.__holidays[y+'-'+(m+1)+'-'+dnum]);
    var isToday=(today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===dnum);
    h+='<div style="float:left;width:14.28%;height:74px;box-sizing:border-box;padding:4px"><div style="height:66px;border-radius:14px;text-align:center;padding-top:12px;box-sizing:border-box;'+(ev?'background:rgba(230,192,122,.16);border:1px solid rgba(230,192,122,.45);':'background:rgba(8,12,22,.45);border:1px solid #1c2436;')+(isToday?'outline:2px solid #7fb3d5;':'')+'"><span style="font-size:21px;color:'+(ev?'#e6c07a':'#c9cedb')+';font-weight:'+(ev?'600':'300')+'">'+dnum+'</span>'+(ev?'<div style="width:6px;height:6px;border-radius:3px;background:#e6c07a;margin:5px auto 0 auto"></div>':'')+'</div></div>';
    if(ev)list+='<div style="background:rgba(8,12,22,.55);border:1px solid #232b3d;border-radius:14px;padding:13px 16px;margin-top:10px"><span style="color:#e6c07a;font-weight:600">'+names[m].slice(0,3)+' '+dnum+'</span> <span style="color:#f2f0e9">'+ev+'</span></div>';
@@ -873,6 +873,11 @@ for(var i=0;i<cubes.length;i++){cubes[i].onclick=function(){var k=this.getAttrib
 <script>try{history.scrollRestoration="manual";}catch(e){}window.scrollTo(0,0);</script><script>
 /* vedal-live */
 (function(){var chans=[['CaseOh','caseoh_'],['Vedal','vedal987'],['Secret Neuro','secretneuroaccount']];function check(){var results=[];var done=0;for(var i=0;i<chans.length;i++){(function(name,user){try{var x=new XMLHttpRequest();x.open('GET','https://decapi.me/twitch/uptime/'+user,true);x.onreadystatechange=function(){if(x.readyState===4){done++;if(x.status===200){var t=x.responseText;if(t.indexOf('offline')===-1)results.push(name+' live '+t);}if(done===chans.length){var el=document.getElementById('vedal-live');if(results.length){el.textContent=results.join('  ');el.style.color='#ff6b6b';el.style.borderColor='#ff6b6b';}else{el.textContent='No one is live';el.style.color='#8b94a5';el.style.borderColor='#2a3348';}}}};x.send(null);}catch(e){done++;}})(chans[i][0],chans[i][1]);}}check();setInterval(check,120000);})();
+</script>
+<script>
+/* holidays auto: Canada public holidays into calendar */
+window.__holidays={};
+(function(){var y=new Date().getFullYear();[y,y+1].forEach(function(yr){try{var x=new XMLHttpRequest();x.open('GET','https://date.nager.at/api/v3/PublicHolidays/'+yr+'/CA',true);x.onreadystatechange=function(){if(x.readyState===4&&x.status===200){try{var j=JSON.parse(x.responseText);for(var i=0;i<j.length;i++){var d=j[i].date.split('-');window.__holidays[parseInt(d[0])+'-'+parseInt(d[1])+'-'+parseInt(d[2])]=j[i].localName;}}catch(e){}}};x.send(null);}catch(e){}});})();
 </script>
 </body>
 </html>
