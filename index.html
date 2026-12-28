@@ -827,7 +827,8 @@ function news(){
   for(var j=0;j<misc.length;j++){
    h+='<div style="background:rgba(8,12,22,.5);border:1px solid #232b3d;border-radius:14px;padding:13px 16px;margin-top:10px"><span style="color:#8b94a5;font-size:13px;letter-spacing:1px;text-transform:uppercase">'+misc[j][0]+'</span><div style="color:#f2f0e9;font-size:18px;margin-top:3px">'+misc[j][1]+' <span style="color:#e6c07a;float:right">'+fmt(new Date(misc[j][2])-new Date())+'</span></div></div>';
   }
-  body.innerHTML=h;
+  body.innerHTML=h+'<div id="apod" style="margin-top:24px"></div>';
+  try{var x=new XMLHttpRequest();x.open('GET','https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY',true);x.onreadystatechange=function(){if(x.readyState===4&&x.status===200){var j=JSON.parse(x.responseText);var el=document.getElementById('apod');if(el&&j.media_type==='image')el.innerHTML='<p style="color:#6e7789;letter-spacing:2px;text-transform:uppercase;font-size:13px">Astronomy photo of the day</p><img src="'+j.url+'" style="width:100%;border-radius:16px;margin-top:10px"><p style="color:#f2f0e9;font-size:18px;margin-top:10px">'+j.title+'</p>';}};x.send(null);}catch(e){}
  }
  draw();ov.style.display='block';
  if(window.__newsTimer)clearInterval(window.__newsTimer);
