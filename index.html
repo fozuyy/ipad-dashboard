@@ -787,9 +787,9 @@ function calendar(){
   for(var b=0;b<first;b++)h+='<div style="float:left;width:14.28%;height:74px"></div>';
   var list='';
   for(var dnum=1;dnum<=days;dnum++){
-   var ev=EV[y+'-'+(m+1)+'-'+dnum]||(window.__holidays&&window.__holidays[y+'-'+(m+1)+'-'+dnum]);
+   var ev=EV[y+'-'+(m+1)+'-'+dnum];var hol=!ev&&window.__holidays&&window.__holidays[y+'-'+(m+1)+'-'+dnum];if(hol)ev=hol;var col=hol?'#7fb3d5':'#e6c07a';
    var isToday=(today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===dnum);
-   h+='<div style="float:left;width:14.28%;height:74px;box-sizing:border-box;padding:4px"><div style="height:66px;border-radius:14px;text-align:center;padding-top:12px;box-sizing:border-box;'+(ev?'background:rgba(230,192,122,.16);border:1px solid rgba(230,192,122,.45);':'background:rgba(8,12,22,.45);border:1px solid #1c2436;')+(isToday?'outline:2px solid #7fb3d5;':'')+'"><span style="font-size:21px;color:'+(ev?'#e6c07a':'#c9cedb')+';font-weight:'+(ev?'600':'300')+'">'+dnum+'</span>'+(ev?'<div style="width:6px;height:6px;border-radius:3px;background:#e6c07a;margin:5px auto 0 auto"></div>':'')+'</div></div>';
+   h+='<div style="float:left;width:14.28%;height:74px;box-sizing:border-box;padding:4px"><div style="height:66px;border-radius:14px;text-align:center;padding-top:12px;box-sizing:border-box;'+(ev?'background:'+(hol?'rgba(127,179,213,.16)':'rgba(230,192,122,.16)')+';border:1px solid '+(hol?'rgba(127,179,213,.45)':'rgba(230,192,122,.45)')+';':'background:rgba(8,12,22,.45);border:1px solid #1c2436;')+(isToday?'outline:2px solid #7fb3d5;':'')+'"><span style="font-size:21px;color:'+(ev?col:'#c9cedb')+';font-weight:'+(ev?'600':'300')+'">'+dnum+'</span>'+(ev?'<div style="width:6px;height:6px;border-radius:3px;background:'+col+';margin:5px auto 0 auto"></div>':'')+'</div></div>';
    if(ev)list+='<div style="background:rgba(8,12,22,.55);border:1px solid #232b3d;border-radius:14px;padding:13px 16px;margin-top:10px"><span style="color:#e6c07a;font-weight:600">'+names[m].slice(0,3)+' '+dnum+'</span> <span style="color:#f2f0e9">'+ev+'</span></div>';
   }
   h+='<div style="clear:both"></div></div>';
