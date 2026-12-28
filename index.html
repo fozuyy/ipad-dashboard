@@ -312,10 +312,6 @@
             <p class="striplabel">Day progress&nbsp;&nbsp;<span class="stripval" id="daypct">--%</span></p>
             <div class="track"><div class="fill" id="dayfill"></div></div>
           </div>
-          <div class="moonbox">
-            <p class="moonval" id="moonname">--</p>
-            <p class="moonsub" id="moonsub">moon tonight</p>
-          </div>
           <div class="clear"></div>
         </div>
       </div>
@@ -374,8 +370,8 @@
            that has already passed.
            ============================================================ */
         var CALENDAR = [
+          { date: "2026-12-30",       title: "Escape room: District 11",           note: "INBLACK with Anthony, Justin and Kelly" },
           { date: "2026-12-31",       title: "Danica's free Blazing Lionfang",     note: "Claim it before it is gone" },
-          { date: "2027-01-01",       title: "Rogers Xfinity switch",               note: "Building changes over" },
           { date: "2027-01-04",       title: "School resumes",                      note: "Co-op integration day" },
           { date: "2027-01-11",       title: "Co-op integration",                   note: "At school, not placement" },
           { date: "2027-01-15",       title: "Last co-op placement",                note: "Final day at Shoppers" },
@@ -536,7 +532,7 @@
             setText(elDayPct, pct.toFixed(2) + "%");
             if (elDayFill) { elDayFill.style.width = pct + "%"; }
 
-            moon(now);
+            /* moon removed */
 
             /* Rebuild the calendar once a minute, so the day
                countdowns roll over and passed items drop off. */
