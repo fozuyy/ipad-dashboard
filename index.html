@@ -771,13 +771,23 @@ function schedule(){
  ov.style.display='block';
 }
 function calendar(){
- var events={4:'School resumes',11:'Co-op integration',15:'Last co-op placement',20:'Exams begin'};
- var h='<h2 style="color:#f2f0e9;font-weight:300;font-size:34px;margin:0">Calendar</h2><p style="color:#e6c07a;font-size:18px">Next: Escape room Dec 30, in 3 days</p>';
- h+='<p style="color:#6e7789;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin-top:24px">January 2027</p><table style="width:100%;border-collapse:collapse;color:#c9cedb;font-size:18px;text-align:center">';
- var days=['S','M','T','W','T','F','S'];h+='<tr>';for(var i=0;i<7;i++)h+='<td style="padding:8px;color:#6e7789">'+days[i]+'</td>';h+='</tr>';
- var first=5,cell=0;h+='<tr>';for(var b=0;b<first;b++){h+='<td></td>';cell++;}
- for(var dnum=1;dnum<=31;dnum++){var ev=events[dnum];h+='<td style="padding:10px 4px;border:1px solid #1c2436;'+(ev?'background:rgba(230,192,122,.14);color:#e6c07a;font-weight:600':'')+'">'+dnum+(ev?'<div style="font-size:10px;line-height:1.2">'+ev+'</div>':'')+'</td>';cell++;if(cell%7===0&&dnum<31)h+='</tr><tr>';}
- h+='</tr></table>';body.innerHTML=h;ov.style.display='block';
+ var EV={'2026-12-30':'Escape room: District 11','2026-12-31':'Danica free Blazing Lionfang','2027-1-4':'School resumes','2027-1-11':'Co-op integration','2027-1-15':'Last co-op placement','2027-1-20':'Exams begin'};
+ var cur=new Date();cur.setDate(1);
+ function draw(){
+  var y=cur.getFullYear(),m=cur.getMonth();
+  var names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  var h='<h2 style="color:#f2f0e9;font-weight:300;font-size:34px;margin:0">Calendar</h2>';
+  h+='<div style="margin-top:14px"><button id="calprev" style="background:rgba(8,12,22,.6);color:#e6c07a;border:1px solid #2a3348;border-radius:10px;padding:8px 16px;font-size:18px">&lt;</button> <span style="color:#f2f0e9;font-size:22px;margin:0 12px">'+names[m]+' '+y+'</span> <button id="calnext" style="background:rgba(8,12,22,.6);color:#e6c07a;border:1px solid #2a3348;border-radius:10px;padding:8px 16px;font-size:18px">&gt;</button></div>';
+  h+='<table style="width:100%;border-collapse:collapse;color:#c9cedb;font-size:18px;text-align:center;margin-top:16px"><tr>';
+  var dn=['S','M','T','W','T','F','S'];for(var i=0;i<7;i++)h+='<td style="padding:8px;color:#6e7789">'+dn[i]+'</td>';h+='</tr><tr>';
+  var cell=0;for(var b=0;b<first;b++){h+='<td></td>';cell++;}
+  for(var dnum=1;dnum<=days;dnum++){var ev=EV[y+'-'+(m+1)+'-'+dnum];h+='<td style="padding:10px 4px;border:1px solid #1c2436;'+(ev?'background:rgba(230,192,122,.14);color:#e6c07a;font-weight:600':'')+'">'+dnum+(ev?'<div style="font-size:10px;line-height:1.2">'+ev+'</div>':'')+'</td>';cell++;if(cell%7===0&&dnum<days)h+='</tr><tr>';}
+  h+='</tr></table>';body.innerHTML=h;
+  document.getElementById('calprev').onclick=function(){cur.setMonth(cur.getMonth()-1);draw();};
+  document.getElementById('calnext').onclick=function(){cur.setMonth(cur.getMonth()+1);draw();};
+ }
+ draw();ov.style.display='block';
 }
 function news(){
  var items=[['Genshin','Danica free Blazing Lionfang','Claim Dec 31'],['Honkai: Star Rail','Astra Yao free login claim','Banners run to Feb 1'],['Silver Palace','Brainstorm reset','Jan 11, then every two weeks'],['Toronto','Cold and overcast tonight','Rain chance low, scooter fine with layers']];
