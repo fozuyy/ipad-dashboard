@@ -774,18 +774,28 @@ function calendar(){
  var EV={'2026-12-30':'Escape room: District 11','2026-12-31':'Danica free Blazing Lionfang','2027-1-4':'School resumes','2027-1-11':'Co-op integration','2027-1-15':'Last co-op placement','2027-1-20':'Exams begin'};
  var cur=new Date();cur.setDate(1);
  function draw(){
-  var y=cur.getFullYear(),m=cur.getMonth();
+  var y=cur.getFullYear(),m=cur.getMonth(),today=new Date();
   var names=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
-  var h='<h2 style="color:#f2f0e9;font-weight:300;font-size:34px;margin:0">Calendar</h2>';
-  h+='<div style="margin-top:14px"><button id="calprev" style="background:rgba(8,12,22,.6);color:#e6c07a;border:1px solid #2a3348;border-radius:10px;padding:8px 16px;font-size:18px">&lt;</button> <span style="color:#f2f0e9;font-size:22px;margin:0 12px">'+names[m]+' '+y+'</span> <button id="calnext" style="background:rgba(8,12,22,.6);color:#e6c07a;border:1px solid #2a3348;border-radius:10px;padding:8px 16px;font-size:18px">&gt;</button></div>';
-  h+='<table style="width:100%;border-collapse:collapse;color:#c9cedb;font-size:18px;text-align:center;margin-top:16px"><tr>';
-  var dn=['S','M','T','W','T','F','S'];for(var i=0;i<7;i++)h+='<td style="padding:8px;color:#6e7789">'+dn[i]+'</td>';h+='</tr><tr>';
-  var cell=0;for(var b=0;b<first;b++){h+='<td></td>';cell++;}
-  for(var dnum=1;dnum<=days;dnum++){var ev=EV[y+'-'+(m+1)+'-'+dnum];h+='<td style="padding:10px 4px;border:1px solid #1c2436;'+(ev?'background:rgba(230,192,122,.14);color:#e6c07a;font-weight:600':'')+'">'+dnum+(ev?'<div style="font-size:10px;line-height:1.2">'+ev+'</div>':'')+'</td>';cell++;if(cell%7===0&&dnum<days)h+='</tr><tr>';}
-  h+='</tr></table>';body.innerHTML=h;
-  document.getElementById('calprev').onclick=function(){cur.setMonth(cur.getMonth()-1);draw();};
-  document.getElementById('calnext').onclick=function(){cur.setMonth(cur.getMonth()+1);draw();};
+  var h='<div style="display:block"><span style="color:#f2f0e9;font-size:40px;font-weight:300">'+names[m]+'</span> <span style="color:#6e7789;font-size:24px">'+y+'</span>';
+  h+='<span style="float:right"><button id="calprevbtn" style="background:rgba(8,12,22,.6);color:#e6c07a;border:1px solid #2a3348;border-radius:12px;width:52px;height:52px;font-size:24px">&lt;</button> <button id="calnextbtn" style="background:rgba(8,12,22,.6);color:#e6c07a;border:1px solid #2a3348;border-radius:12px;width:52px;height:52px;font-size:24px">&gt;</button></span></div>';
+  h+='<div style="clear:both;margin-top:26px">';
+  var dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  for(var i=0;i<7;i++)h+='<div style="float:left;width:14.28%;text-align:center;color:#6e7789;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding-bottom:10px">'+dn[i]+'</div>';
+  h+='<div style="clear:both"></div>';
+  for(var b=0;b<first;b++)h+='<div style="float:left;width:14.28%;height:74px"></div>';
+  var list='';
+  for(var dnum=1;dnum<=days;dnum++){
+   var ev=EV[y+'-'+(m+1)+'-'+dnum];
+   var isToday=(today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===dnum);
+   h+='<div style="float:left;width:14.28%;height:74px;box-sizing:border-box;padding:4px"><div style="height:66px;border-radius:14px;text-align:center;padding-top:12px;box-sizing:border-box;'+(ev?'background:rgba(230,192,122,.16);border:1px solid rgba(230,192,122,.45);':'background:rgba(8,12,22,.45);border:1px solid #1c2436;')+(isToday?'outline:2px solid #7fb3d5;':'')+'"><span style="font-size:21px;color:'+(ev?'#e6c07a':'#c9cedb')+';font-weight:'+(ev?'600':'300')+'">'+dnum+'</span>'+(ev?'<div style="width:6px;height:6px;border-radius:3px;background:#e6c07a;margin:5px auto 0 auto"></div>':'')+'</div></div>';
+   if(ev)list+='<div style="background:rgba(8,12,22,.55);border:1px solid #232b3d;border-radius:14px;padding:13px 16px;margin-top:10px"><span style="color:#e6c07a;font-weight:600">'+names[m].slice(0,3)+' '+dnum+'</span> <span style="color:#f2f0e9">'+ev+'</span></div>';
+  }
+  h+='<div style="clear:both"></div></div>';
+  if(list)h+='<p style="color:#6e7789;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin:22px 0 4px 0">This month</p>'+list;
+  body.innerHTML=h;
+  document.getElementById('calprevbtn').onclick=function(){cur.setMonth(cur.getMonth()-1);draw();};
+  document.getElementById('calnextbtn').onclick=function(){cur.setMonth(cur.getMonth()+1);draw();};
  }
  draw();ov.style.display='block';
 }
