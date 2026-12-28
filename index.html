@@ -284,7 +284,6 @@
 .weather{clear:both}
 .strip{border-top:1px solid #232b3d !important;position:relative}
 .calendar{margin-top:14px}
-/* compact-fit */ .calrow{padding-top:5px !important;padding-bottom:5px !important} .weather{margin-top:8px !important;padding-top:10px !important;padding-bottom:10px !important} .calhead{margin-top:10px !important;margin-bottom:4px !important} .clock{font-size:96px !important} body{padding-top:14px !important}
 </style>
   </head>
   <body>
@@ -294,7 +293,7 @@
 <div class="cube" data-cube="schedule" style="float:left;width:92px;height:92px;margin:0 6px 6px 0;border:1px dashed #2a3348;border-radius:14px;text-align:center;color:#6e7789;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding-top:22px;box-sizing:border-box;cursor:pointer"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e6c07a" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div style="margin-top:6px">Schedule</div></div>
 <div class="cube" data-cube="calendar" style="float:left;width:92px;height:92px;margin:0 0 6px 0;border:1px dashed #2a3348;border-radius:14px;text-align:center;color:#6e7789;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding-top:22px;box-sizing:border-box;cursor:pointer"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e6c07a" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div style="margin-top:6px">Calendar</div></div>
 <div class="cube" data-cube="news" style="float:left;width:92px;height:92px;margin:0 6px 0 0;border:1px dashed #2a3348;border-radius:14px;text-align:center;color:#6e7789;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding-top:22px;box-sizing:border-box;cursor:pointer"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e6c07a" stroke-width="1.6"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg><div style="margin-top:6px">News</div></div>
-<div class="cube" data-cube="4" style="float:left;width:92px;height:92px;border:1px dashed #2a3348;border-radius:14px;text-align:center;color:#6e7789;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding-top:22px;box-sizing:border-box;cursor:pointer">Soon</div><div class="school-day-box" style="clear:both;width:190px;margin-top:6px;background:rgba(8,12,22,0.55);border:1px solid #232b3d;border-radius:14px;padding:10px 12px;text-align:center;box-sizing:border-box"><p style="margin:0;font-size:11px;letter-spacing:2px;color:#6e7789;text-transform:uppercase">School day</p><p style="margin:3px 0 0 0;font-size:17px"><span id="dayval" style="color:#e6c07a;font-weight:600">Day ?</span> <span id="daysub" style="color:#aab2c2;font-size:13px">checking</span></p></div></div><div class="top">
+<div class="cube" data-cube="epic" style="float:left;width:92px;height:92px;border:1px dashed #2a3348;border-radius:14px;text-align:center;color:#6e7789;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding-top:22px;box-sizing:border-box;cursor:pointer"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e6c07a" stroke-width="1.6"><rect x="3" y="7" width="18" height="12" rx="3"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r="1" fill="#e6c07a"/><circle cx="18.5" cy="14.5" r="1" fill="#e6c07a"/></svg><div style="margin-top:6px">Free Game</div></div><div class="school-day-box" style="clear:both;width:190px;margin-top:6px;background:rgba(8,12,22,0.55);border:1px solid #232b3d;border-radius:14px;padding:10px 12px;text-align:center;box-sizing:border-box"><p style="margin:0;font-size:11px;letter-spacing:2px;color:#6e7789;text-transform:uppercase">School day</p><p style="margin:3px 0 0 0;font-size:17px"><span id="dayval" style="color:#e6c07a;font-weight:600">Day ?</span> <span id="daysub" style="color:#aab2c2;font-size:13px">checking</span></p></div></div><div class="top">
           <p class="greeting" id="greeting">Hello, Andy</p>
           <p class="date"><span class="day" id="day">Today</span><span id="datestamp"></span></p>
         </div>
@@ -331,7 +330,7 @@
 
       
       <div class="calendar" style="clear:both">
-        <div id="epic-free" style="margin:0 0 12px 0"><div style="background:rgba(8,12,22,.6);border:1px solid #232b3d;border-radius:14px;overflow:hidden;height:58px"><img src="https://cdn1.epicgames.com/spt-assets/4b555b48044646f78cb7a98425cc083e/monument-valley-3-128ta.png" style="width:120px;height:58px;float:left;display:block"><div style="padding:7px 12px 0 134px"><p style="margin:0;color:#e6c07a;font-size:11px;letter-spacing:2px;text-transform:uppercase">Free on Epic now</p><p style="margin:3px 0 0 0;color:#f2f0e9;font-size:18px">Monument Valley 3</p><p style="margin:1px 0 0 0;color:#8b94a5;font-size:13px">Claim before Dec 28, 11:00 AM</p></div></div></div><p class="calhead">Coming up <span class="calnext" id="calnext"></span></p>
+        <p class="calhead">Coming up <span class="calnext" id="calnext"></span></p>
         <div id="callist"></div>
       </div>
 
@@ -846,8 +845,21 @@ function priorities(){
  body.innerHTML=card('Priorities',rows)+'<p style="color:#8b94a5;margin-top:16px">Tell Alice what you have to do, today, tomorrow, or next year. She updates this and the calendar.</p>';
  ov.style.display='block';
 }
+function epic(){
+ body.innerHTML='<h2 style="color:#f2f0e9;font-weight:300;font-size:36px;margin:0 0 6px 0">Free on Epic</h2>'
+ +'<p style="color:#8b94a5;margin:0 0 20px 0">Claim it, keep it forever.</p>'
+ +'<div style="background:rgba(8,12,22,.65);border:1px solid #e6c07a;border-radius:20px;overflow:hidden">'
+ +'<img src="https://cdn1.epicgames.com/spt-assets/4b555b48044646f78cb7a98425cc083e/monument-valley-3-128ta.png" style="width:100%;display:block">'
+ +'<div style="padding:20px 22px"><p style="margin:0;color:#e6c07a;font-size:12px;letter-spacing:2px;text-transform:uppercase">Free now</p>'
+ +'<p style="margin:8px 0 0 0;color:#f2f0e9;font-size:34px">Monument Valley 3</p>'
+ +'<p style="margin:8px 0 0 0;color:#c9cedb;font-size:18px">Award-winning puzzle game of impossible architecture and quiet illusions.</p>'
+ +'<p style="margin:16px 0 0 0;color:#e6c07a;font-size:20px">Claim before Dec 28, 11:00 AM</p></div></div>'
+ +'<div style="background:rgba(8,12,22,.5);border:1px solid #232b3d;border-radius:14px;padding:14px 18px;margin-top:14px"><span style="color:#8b94a5">Next drop</span><div style="color:#f2f0e9;font-size:18px;margin-top:3px">Mystery game, Dec 28 at 11:00 AM</div></div>'
+ +'<p style="color:#6e7789;margin-top:16px">Holiday daily drops until early January, then weekly every Thursday 11:00 AM.</p>';
+ ov.style.display='block';
+}
 var cubes=document.querySelectorAll('.cube');
-for(var i=0;i<cubes.length;i++){cubes[i].onclick=function(){var k=this.getAttribute('data-cube');if(k==='schedule')schedule();else if(k==='calendar')calendar();else if(k==='news')news();else if(k==='priorities')priorities();};}
+for(var i=0;i<cubes.length;i++){cubes[i].onclick=function(){var k=this.getAttribute('data-cube');if(k==='schedule')schedule();else if(k==='calendar')calendar();else if(k==='news')news();else if(k==='epic')epic();};}
 })();
 </script>
 <script>
