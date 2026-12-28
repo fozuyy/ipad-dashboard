@@ -800,16 +800,19 @@ function calendar(){
  draw();ov.style.display='block';
 }
 function news(){
- var items=[
-  ['Genshin - current banner','Anastasya + Danica ends','2027-01-05T17:59:00'],
-  ['Genshin - next banner','Nicole + Varka starts','2027-01-05T18:00:00'],
-  ['Honkai: Star Rail','Robin rerun ends, Aventurine starts','2027-01-13T11:59:00'],
+ var main=[
+  ['Genshin - banner reset','Nicole + Varka arrive','2027-01-05T18:00:00'],
+  ['Honkai: Star Rail - banner reset','Aventurine Waveflair arrives','2027-01-13T12:00:00'],
+  ['Silver Palace - banner reset','Red Rose arrives, Cinderella ends','2027-01-04T00:00:00']
+ ];
+ var misc=[
+  ['Genshin','Danica free Blazing Lionfang claim','2026-12-31T00:00:00'],
   ['Honkai: Star Rail','Ellen + Astra Yao banners end','2027-01-31T14:59:00'],
-  ['Silver Palace','Brainstorm reset','2027-01-11T00:00:00'],
-  ['Genshin','Danica free Blazing Lionfang claim','2026-12-31T00:00:00']
+  ['Silver Palace','Bunsen arrives, version 1.1','2027-01-25T00:00:00']
  ];
  function fmt(ms){if(ms<0)return 'live now';var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);return d+'d '+h+'h '+m+'m '+sec+'s';}
- function draw(){var rows=[];for(var i=0;i<items.length;i++){rows.push([items[i][0],items[i][1],fmt(new Date(items[i][2])-new Date())]);}body.innerHTML=card('News',rows);}
+ function rows(items){var r=[];for(var i=0;i<items.length;i++)r.push([items[i][0],items[i][1],fmt(new Date(items[i][2])-new Date())]);return r;}
+ function draw(){body.innerHTML=card('Banner resets',rows(main))+'<p style="color:#6e7789;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin:26px 0 0 0">More</p>'+card('',rows(misc)).replace(/<h2[^>]*><\/h2>/,'');}
  draw();ov.style.display='block';
  if(window.__newsTimer)clearInterval(window.__newsTimer);
  window.__newsTimer=setInterval(function(){if(ov.style.display==='block')draw();},1000);
