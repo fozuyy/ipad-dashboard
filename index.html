@@ -713,5 +713,29 @@
     </script>
   <!-- token-edit-test 2026-12-27 -->
 <script>/* auto-reload-15m */ setTimeout(function(){ window.location.reload(); }, 15*60*1000);</script>
+<script>
+/* update-watcher: poll page headers each minute, reload when Alice pushes an update */
+(function(){
+  var stamp=null;
+  function check(){
+    try{
+      var x=new XMLHttpRequest();
+      x.open('HEAD', window.location.pathname + '?check=' + new Date().getTime(), true);
+      x.onreadystatechange=function(){
+        if(x.readyState===4 && x.status>=200 && x.status<400){
+          var s=x.getResponseHeader('ETag') || x.getResponseHeader('Last-Modified');
+          if(s){
+            if(stamp===null){ stamp=s; }
+            else if(s!==stamp){ window.location.reload(); }
+          }
+        }
+      };
+      x.send(null);
+    }catch(e){}
+  }
+  check();
+  setInterval(check, 60*1000);
+})();
+</script>
 </body>
 </html>
