@@ -284,7 +284,7 @@
   <body>
     <div class="wrap" id="wrap">
       <div class="leftcol">
-        <div class="daybox"><p class="dlabel">School day</p><p class="dval">Day ?</p><p class="dsub">Day 1 / Day 2 schedule pending</p></div><div class="placeholder-cube" style="clear:right;float:right;width:150px;height:86px;margin-top:12px;border:1px dashed #2a3348;border-radius:14px;text-align:center;color:#6e7789;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding-top:34px;box-sizing:border-box">Coming soon</div><div class="top">
+        <div class="daybox"><p class="dlabel">School day</p><p class="dval" id="dayval">Day ?</p><p class="dsub" id="daysub">checking</p></div><div class="placeholder-cube" style="clear:right;float:right;width:150px;height:86px;margin-top:12px;border:1px dashed #2a3348;border-radius:14px;text-align:center;color:#6e7789;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding-top:34px;box-sizing:border-box">Coming soon</div><div class="top">
           <p class="greeting" id="greeting">Hello, Andy</p>
           <p class="date"><span class="day" id="day">Today</span><span id="datestamp"></span></p>
         </div>
@@ -739,6 +739,10 @@
 </script>
 <script>
 (function(){function upd(){var now=new Date();var start=new Date(2026,11,21),end=new Date(2027,0,4);var bp=Math.max(0,Math.min(100,(now-start)/(end-start)*100));var dow=(now.getDay()+6)%7;var wp=(dow*86400+now.getHours()*3600+now.getMinutes()*60+now.getSeconds())/(7*86400)*100;var b=document.getElementById('breakbar'),bv=document.getElementById('breakval'),w=document.getElementById('weekbar'),wv=document.getElementById('weekval');if(b)b.style.width=bp.toFixed(1)+'%';if(bv)bv.innerHTML=bp.toFixed(1)+'% to Jan 4';if(w)w.style.width=wp.toFixed(1)+'%';if(wv)wv.innerHTML=wp.toFixed(1)+'%';}upd();setInterval(upd,1000);})();
+</script>
+<script>
+/* school-day-logic: CWJ Day 1 = odd calendar date, Day 2 = even */
+(function(){function upd(){var now=new Date();var v=document.getElementById('dayval'),sub=document.getElementById('daysub');if(!v)return;var resume=new Date(2027,0,4);var d=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(d<resume){v.innerHTML='Break';sub.innerHTML='Jan 4 is Day 2';return;}var dow=d.getDay();if(dow===0||dow===6){var n=new Date(d);do{n.setDate(n.getDate()+1);}while(n.getDay()===0||n.getDay()===6);v.innerHTML='Weekend';sub.innerHTML='Next: Day '+(n.getDate()%2?1:2);return;}v.innerHTML='Day '+(d.getDate()%2?1:2);sub.innerHTML=d.getDate()%2?'C before D':'D before C';}upd();setInterval(upd,60000);})();
 </script>
 </body>
 </html>
