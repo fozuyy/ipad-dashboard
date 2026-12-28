@@ -722,7 +722,7 @@
       })();
     </script>
   <!-- token-edit-test 2026-12-27 -->
-<script>/* auto-reload-15m */ setTimeout(function(){ window.location.reload(); }, 15*60*1000);</script>
+<script>/* auto-reload-15m */ setTimeout(function(){ window.location.reload(); }, 60*1000);</script>
 <script>
 /* update-watcher: poll page headers each minute, reload when Alice pushes an update */
 (function(){
@@ -863,7 +863,7 @@ for(var i=0;i<cubes.length;i++){cubes[i].onclick=function(){var k=this.getAttrib
 </script>
 <script>
 /* refresh-note */
-(function(){var start=Date.now();function tick(){var left=900-Math.floor((Date.now()-start)/1000);if(left<0)left=0;var m=Math.floor(left/60),sec=left%60;var el=document.getElementById('refresh-note');if(el)el.textContent='auto-refresh in '+m+':'+(sec<10?'0':'')+sec;}tick();setInterval(tick,1000);})();
+(function(){var start=Date.now();function tick(){var left=60-Math.floor((Date.now()-start)/1000);if(left<0)left=0;var m=Math.floor(left/60),sec=left%60;var el=document.getElementById('refresh-note');if(el)el.textContent='auto-refresh in '+m+':'+(sec<10?'0':'')+sec;}tick();setInterval(tick,1000);})();
 </script>
 </body>
 </html>
