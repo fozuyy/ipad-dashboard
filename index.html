@@ -762,7 +762,7 @@
 </script>
 <script>
 /* school-day-logic: CWJ Day 1 = odd calendar date, Day 2 = even */
-(function(){function upd(){var now=new Date();var v=document.getElementById('dayval'),sub=document.getElementById('daysub');if(!v)return;var resume=new Date(2027,0,4);var d=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(d<resume){v.innerHTML='Day 2';sub.innerHTML='';return;}var dow=d.getDay();if(dow===0||dow===6){var n=new Date(d);do{n.setDate(n.getDate()+1);}while(n.getDay()===0||n.getDay()===6);v.innerHTML='Day '+(n.getDate()%2?1:2);sub.innerHTML='';return;}v.innerHTML='Day '+(d.getDate()%2?1:2);sub.innerHTML='';}upd();setInterval(upd,60000);})();
+(function(){function upd(){var now=new Date();var v=document.getElementById('dayval'),sub=document.getElementById('daysub');if(!v)return;var resume=new Date(2027,0,4);var d=new Date(now.getFullYear(),now.getMonth(),now.getDate());var dow=d.getDay();if(dow===0||dow===6){var n=new Date(d);do{n.setDate(n.getDate()+1);}while(n.getDay()===0||n.getDay()===6);v.innerHTML='Day '+(n.getDate()%2?1:2);sub.innerHTML='';return;}v.innerHTML='Day '+(d.getDate()%2?1:2);sub.innerHTML='';}upd();setInterval(upd,60000);})();
 </script>
 <div id="overlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#0b1220;z-index:50;padding:36px 34px;overflow:auto;box-sizing:border-box">
 <button id="ovback" style="background:rgba(8,12,22,.6);color:#e6c07a;border:1px solid #2a3348;border-radius:12px;padding:10px 18px;font-size:16px">Back</button>
@@ -775,7 +775,7 @@ document.getElementById('ovback').onclick=function(){ov.style.display='none';};
 function card(t,rows){var h='<h2 style="color:#f2f0e9;font-weight:300;font-size:34px;margin:0 0 6px 0">'+t+'</h2>';for(var i=0;i<rows.length;i++){h+='<div style="background:rgba(8,12,22,.55);border:1px solid #232b3d;border-radius:16px;padding:16px 18px;margin-top:12px"><p style="margin:0;color:#6e7789;font-size:12px;letter-spacing:2px;text-transform:uppercase">'+rows[i][0]+'</p><p style="margin:5px 0 0 0;color:#f2f0e9;font-size:22px">'+rows[i][1]+'</p><p style="margin:3px 0 0 0;color:#8b94a5;font-size:15px">'+rows[i][2]+'</p></div>';}return h;}
 function schedule(){
  var now=new Date(),resume=new Date(2027,0,4),d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- var day=(d<resume)?2:(d.getDate()%2?1:2);
+ var day=(d.getDate()%2?1:2);
  var aft=day===2?[['12:40 - 1:55','Gym / Health','PPL3O - Ms. Todorov'],['2:00 - 3:15','Math','MCR3U Functions - Mr. Iyama, Room 110']]:[['12:40 - 1:55','Math','MCR3U Functions - Mr. Iyama, Room 110'],['2:00 - 3:15','Gym / Health','PPL3O - Ms. Todorov']];
  var rows=[['Periods 1-2 - 8:45 - 11:30','Co-op','Shoppers Drug Mart York Lanes - Stan Lee'],['11:40 - 12:40','Lunch','']].concat(aft);
  body.innerHTML=card('Day '+day+' schedule',rows)+'<p style="color:#8b94a5;margin-top:16px">Day 1: Math then Gym. Day 2: Gym then Math. Co-op every morning.</p>';
