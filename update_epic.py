@@ -1,30 +1,100 @@
-import json, re, urllib.request
+import html
+import json
+import re
+import urllib.request
 from datetime import datetime, timezone
-url="https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=CA&allowCountries=CA"
-req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
-data=json.load(urllib.request.urlopen(req,timeout=30))
-now=datetime.now(timezone.utc)
-game=None
-for e in data["data"]["Catalog"]["searchStore"]["elements"]:
-    promos=(e.get("promotions") or {}).get("promotionalOffers") or []
-    if promos and promos[0].get("promotionalOffers"):
-        o=promos[0]["promotionalOffers"][0]
-        start=datetime.fromisoformat(o["startDate"].replace("Z","+00:00"))
-        end=datetime.fromisoformat(o["endDate"].replace("Z","+00:00"))
-        if start<=now<end:
-            img=""
-            for k in e.get("keyImages",[]):
-                if k["type"] in ("OfferImageWide","DieselStoreFrontWide"):
-                    img=k["url"];break
-            if not img and e.get("keyImages"): img=e["keyImages"][0]["url"]
-            game=(e["title"],img,end)
+from zoneinfo import ZoneInfo
+
+URL = (
+    "https://store-site-backend-static-ipv4.ak.epicgames.com/"
+    "freeGamesPromotions?locale=en-US&country=CA&allowCountries=CA"
+)
+TORONTO = ZoneInfo("America/Toronto")
+
+
+def parse_date(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def current_free_game(data, now):
+    candidates = []
+    elements = data["data"]["Catalog"]["searchStore"]["elements"]
+    for element in elements:
+        price = (element.get("price") or {}).get("totalPrice") or {}
+        if price.get("discountPrice") not in (0, None):
+            continue
+        promotions = element.get("promotions") or {}
+        for group in promotions.get("promotionalOffers") or []:
+            for offer in group.get("promotionalOffers") or []:
+                start = parse_date(offer["startDate"])
+                end = parse_date(offer["endDate"])
+                if start <= now < end:
+                    candidates.append((start, end, element))
+    if not candidates:
+        return None
+    start, end, element = max(candidates, key=lambda item: item[0])
+    image = ""
+    for key_image in element.get("keyImages") or []:
+        if key_image.get("type") in ("OfferImageWide", "DieselStoreFrontWide"):
+            image = key_image.get("url", "")
             break
-if not game: raise SystemExit("no free game found")
-title,img,end=game
-end_str=end.strftime("%b %d, %H:%M UTC")
-html=open("index.html").read()
-html=re.sub(r"<p style=\"margin:8px 0 0 0;color:#f2f0e9;font-size:34px\">[^<]+</p>", "<p style=\"margin:8px 0 0 0;color:#f2f0e9;font-size:34px\">"+title+"</p>", html)
-html=re.sub(r"https://cdn1\.epicgames\.com/[^'\"]+", img, html)
-html=re.sub(r"Claim before [^<']+", "Claim before "+end_str, html)
-open("index.html","w").write(html)
-print(title,end_str)
+    if not image and element.get("keyImages"):
+        image = element["keyImages"][0].get("url", "")
+    description = (element.get("description") or "Free on Epic for a limited time.").strip()
+    if len(description) > 180:
+        description = description[:177].rstrip() + "..."
+    return {
+        "title": element["title"],
+        "image": image,
+        "description": description,
+        "end": end,
+    }
+
+
+def safe_text(value):
+    # The dashboard cube is built inside single-quoted JavaScript strings.
+    return html.escape(value, quote=True).replace("'", "&#39;")
+
+
+def replace_marked(page, marker, value):
+    pattern = r'(<[^>]+data-epic="' + marker + r'"[^>]*>)[^<]*(</[^>]+>)'
+    updated, count = re.subn(pattern, r"\g<1>" + value + r"\g<2>", page, count=1)
+    if count != 1:
+        raise SystemExit("dashboard marker missing: " + marker)
+    return updated
+
+
+def update_page(page, game):
+    end_toronto = game["end"].astimezone(TORONTO)
+    claim = end_toronto.strftime("Claim before %b %-d, %-I:%M %p Toronto")
+    next_drop = end_toronto.strftime("Mystery game, %b %-d at %-I:%M %p")
+    page = replace_marked(page, "title", safe_text(game["title"]))
+    page = replace_marked(page, "description", safe_text(game["description"]))
+    page = replace_marked(page, "claim", safe_text(claim))
+    page = replace_marked(page, "next", safe_text(next_drop))
+    if game["image"]:
+        pattern = r'(<img data-epic="image" src=")[^"]+(")'
+        page, count = re.subn(pattern, r"\g<1>" + html.escape(game["image"], quote=True) + r"\g<2>", page, count=1)
+        if count != 1:
+            raise SystemExit("dashboard marker missing: image")
+    return page
+
+
+def main():
+    request = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        data = json.load(response)
+    game = current_free_game(data, datetime.now(timezone.utc))
+    if not game:
+        raise SystemExit("no free game found")
+    with open("index.html", encoding="utf-8") as file:
+        page = file.read()
+    updated = update_page(page, game)
+    if updated != page:
+        with open("index.html", "w", encoding="utf-8") as file:
+            file.write(updated)
+    print(game["title"], game["end"].astimezone(TORONTO).isoformat())
+
+
+if __name__ == "__main__":
+    main()
